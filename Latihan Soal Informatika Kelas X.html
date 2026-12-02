@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Latihan Soal Informatika Kelas X</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f5fa;--surface:#fff;--ink:#14213d;--muted:#52607a;--line:#d5dcea;--accent:#0b6e6e;--chalk:#f4c430;
+  --ok:#14753f;--okbg:#dff5e8;--bad:#b3261e;--badbg:#fde4e1;--code-bg:#14213d;--code-ink:#e8eefc;--hl:#fff3c4;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",Arial,sans-serif;--mono:"JetBrains Mono",Consolas,monospace;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0d1526;--surface:#16213a;--ink:#e8eefc;--muted:#a3b0cb;--line:#2a3857;--accent:#4fd1c5;--ok:#7ee2a8;--okbg:#12362a;--bad:#ff9d94;--badbg:#3d1a1a;--code-bg:#09101f;--hl:#3a3410;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0d1526;--surface:#16213a;--ink:#e8eefc;--muted:#a3b0cb;--line:#2a3857;--accent:#4fd1c5;--ok:#7ee2a8;--okbg:#12362a;--bad:#ff9d94;--badbg:#3d1a1a;--code-bg:#09101f;--hl:#3a3410;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 20px}
+.top-in{max-width:760px;margin:0 auto;display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px}
+.bar{max-width:760px;margin:8px auto 0;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--chalk);transition:width .3s}
+main{max-width:760px;margin:0 auto;padding:28px 20px 80px}
+h1{font:800 clamp(1.8rem,5vw,2.6rem)/1.1 var(--head);margin:0 0 10px}
+h2{font:800 1.5rem/1.25 var(--head);margin:0 0 14px}
+.tag{display:inline-block;background:var(--hl);padding:2px 10px;border-radius:99px;font-size:14px;font-weight:700;margin-bottom:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px}
+p{margin:0 0 12px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:8px;padding:12px 14px;margin:8px 0;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--hl)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.opt b{flex:none;width:1.6em}
+input[type=text]{font:inherit;width:100%;max-width:280px;padding:11px 14px;border:2px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+input[type=text]:focus{outline:3px solid var(--chalk);border-color:var(--accent)}
+.btn{font:700 16px var(--body);background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:11px 22px;margin-top:12px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+button:focus-visible,.opt:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
+.fb{margin-top:18px;border-radius:8px;padding:16px 18px;border-left:8px solid}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}
+.fb.no{background:var(--badbg);border-color:var(--bad)}
+.fb h3{margin:0 0 8px;font:800 1.15rem var(--head)}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-top:12px}
+.ex h4{margin:0 0 6px;font:600 1rem var(--head)}
+.ex ol,.ex ul{margin:6px 0;padding-left:22px}
+pre{background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:8px;overflow-x:auto;font:14px/1.55 var(--mono);margin:12px 0}
+code{font-family:var(--mono);font-size:.9em;background:var(--hl);padding:1px 6px;border-radius:4px}
+pre code{background:none;padding:0}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;min-width:320px;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 12px;text-align:left}
+th{background:var(--hl)}
+.score{font:800 3.2rem/1 var(--head);color:var(--accent)}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.sum button{width:44px;height:44px;border-radius:8px;border:2px solid;font:700 15px var(--body);cursor:pointer;background:var(--surface);color:var(--ink)}
+.sum .g{border-color:var(--ok);background:var(--okbg)}
+.sum .r{border-color:var(--bad);background:var(--badbg)}
+.hint{color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in"><span>Latihan Soal Informatika Kelas X</span><span id="pos"></span></div><div class="bar"><i id="prog"></i></div></div>
+<main id="app"></main>
+<script>
+(function(){
+var Q=[
+{t:"Validasi data",type:"mc",q:"<p>Rina akan membuat laporan tentang jumlah penduduk Indonesia tahun 2025. Sumber data yang paling valid adalah...</p>",o:["Postingan viral di media sosial tanpa sumber","Situs resmi Badan Pusat Statistik (bps.go.id)","Grup WhatsApp keluarga","Blog pribadi yang tidak mencantumkan penulis","Video berjudul sensasional"],a:1,
+ex:"<h4>Cara mengerjakan</h4><ol><li>Ingat ciri sumber valid: dikelola lembaga resmi, penulis jelas, metode jelas, dan mutakhir.</li><li>BPS adalah lembaga pemerintah yang bertugas menyelenggarakan statistik, jadi datanya dapat dipertanggungjawabkan.</li><li>Pilihan lain tidak jelas sumber, penulis, dan metodenya.</li></ol>"},
+{t:"Validasi data",type:"multi",q:"<p>Data nilai ulangan 8 siswa pada skala 0–100:</p><p><code>85, 90, -5, 78, 105, 82, tujuh puluh, 90</code></p><p>Pilih semua data yang <b>tidak valid</b>.</p>",o:["85","90","-5","78","105","82","tujuh puluh"],a:[2,4,6],
+ex:"<h4>Cara mengerjakan</h4><ol><li>Tetapkan aturan: harus berupa angka dan berada di rentang 0–100.</li><li><code>-5</code> tidak valid karena di bawah batas minimum 0.</li><li><code>105</code> tidak valid karena di atas batas maksimum 100.</li><li>“tujuh puluh” tidak valid karena bertipe teks, bukan angka.</li><li>Sisa data valid: 85, 90, 78, 82, 90. Jumlah = 425, banyak data = 5, sehingga rata-rata = 425 ÷ 5 = <b>85</b>.</li></ol>"},
+{t:"Struktur data",type:"mc",q:"<p>Antrean pencetakan dokumen pada printer bekerja dengan prinsip dokumen yang pertama masuk akan pertama dicetak. Struktur data yang sesuai adalah...</p>",o:["Stack","Queue","Tree","Graph","Record"],a:1,
+ex:"<h4>Cara mengerjakan</h4><ol><li>Prinsip “pertama masuk, pertama keluar” disebut FIFO (<i>First In First Out</i>).</li><li>FIFO adalah ciri <b>queue</b> (antrean).</li><li>Stack memakai prinsip LIFO (terakhir masuk, pertama keluar), contohnya tombol undo.</li></ol>"},
+{t:"Algoritma dasar",type:"num",q:"<p>Diberikan array <code>A = [12, 45, 7, 23, 56, 31]</code>. Dengan algoritma pencarian nilai maksimum, berapakah nilai maksimumnya?</p>",a:[56],
+ex:"<h4>Cara mengerjakan</h4><ol><li>Anggap elemen pertama sebagai maksimum sementara: <code>maks = 12</code>.</li><li>Bandingkan dengan elemen berikutnya. Jika lebih besar, ganti maks.</li></ol><div class='tw'><table><tr><th>Elemen</th><th>Perbandingan</th><th>maks</th></tr><tr><td>12</td><td>awal</td><td>12</td></tr><tr><td>45</td><td>45 &gt; 12</td><td>45</td></tr><tr><td>7</td><td>tidak</td><td>45</td></tr><tr><td>23</td><td>tidak</td><td>45</td></tr><tr><td>56</td><td>56 &gt; 45</td><td>56</td></tr><tr><td>31</td><td>tidak</td><td>56</td></tr></table></div><p>Nilai maksimum = <b>56</b>.</p>"},
+{t:"Algoritma dasar",type:"num",q:"<p>Data terurut <code>[3, 8, 15, 21, 34, 47, 60]</code> berada pada indeks 1 sampai 7. Dengan pencarian biner, berapa kali perulangan yang diperlukan untuk menemukan nilai 47?</p>",a:[2],unit:"kali",
+ex:"<h4>Cara mengerjakan</h4><ol><li>Syarat pencarian biner terpenuhi karena data sudah terurut.</li><li>Rumus tengah: <code>(bawah + atas) ÷ 2</code>, dibulatkan ke bawah.</li></ol><div class='tw'><table><tr><th>Langkah</th><th>bawah</th><th>atas</th><th>tengah</th><th>Nilai</th><th>Keputusan</th></tr><tr><td>1</td><td>1</td><td>7</td><td>4</td><td>21</td><td>21 &lt; 47, cari di kanan</td></tr><tr><td>2</td><td>5</td><td>7</td><td>6</td><td>47</td><td>ditemukan</td></tr></table></div><p>Ditemukan pada indeks 6 setelah <b>2 kali</b> perulangan. Pencarian sekuensial memerlukan 6 pemeriksaan, jadi pencarian biner lebih efisien.</p>"},
+{t:"Proses komputasi",type:"multi",q:"<p>Data hobi hasil Google Form: (1) Andi, Sepak bola; (2) Budi, sepakbola; (3) Citra, Membaca; (4) Andi, Sepak bola; (5) Dewi, kosong.</p><p>Pilih semua langkah pembersihan data yang <b>tepat</b>.</p>",o:["Hapus salah satu baris Andi karena ganda","Seragamkan “sepakbola” menjadi “Sepak bola”","Tanyakan hobi Dewi langsung ke Dewi untuk melengkapi data","Hapus seluruh data Budi","Isi hobi Dewi dengan tebakan sendiri"],a:[0,1,2],
+ex:"<h4>Cara mengerjakan</h4><ol><li><b>Data ganda:</b> baris 1 dan 4 sama, hapus salah satu.</li><li><b>Tidak konsisten:</b> “sepakbola” dan “Sepak bola” bermakna sama, seragamkan penulisannya.</li><li><b>Data kosong:</b> lengkapi lewat verifikasi ke sumber (Dewi), jangan ditebak karena membuat data tidak benar.</li><li>Menghapus seluruh data Budi tidak perlu, karena hanya penulisannya yang perlu diperbaiki.</li><li>Terakhir, validasi ulang bahwa data sudah lengkap dan konsisten.</li></ol>"},
+{t:"Proses komputasi",type:"mc",q:"<p>Urutan proses komputasi yang tepat untuk menghasilkan data yang bersih, benar, dan terpercaya adalah...</p>",o:["Analisis → pengumpulan → pembersihan → validasi","Pengumpulan → pembersihan → validasi → analisis","Validasi → analisis → pengumpulan → pembersihan","Pembersihan → pengumpulan → analisis → validasi","Pengumpulan → analisis → pembersihan → validasi"],a:1,
+ex:"<h4>Cara mengerjakan</h4><ol><li>Data harus <b>dikumpulkan</b> lebih dulu.</li><li>Kemudian <b>dibersihkan</b> dari kesalahan.</li><li>Lalu <b>divalidasi</b> kebenarannya.</li><li>Baru <b>dianalisis</b>. Menganalisis data yang belum bersih menghasilkan kesimpulan yang keliru.</li></ol>"},
+{t:"Pseudocode",type:"mc",q:"<p>Perhatikan pseudocode berikut. Jika input n1 = 80, n2 = 75, n3 = 85, apa output-nya?</p><pre><code>INPUT n1, n2, n3\nrata <- (n1 + n2 + n3) / 3\nIF rata >= 75 THEN\n    OUTPUT \"LULUS\"\nELSE\n    OUTPUT \"TIDAK LULUS\"\nENDIF</code></pre>",o:["LULUS","TIDAK LULUS","80","Terjadi kesalahan"],a:0,
+ex:"<h4>Cara mengerjakan</h4><ol><li>Hitung rata-rata: (80 + 75 + 85) ÷ 3 = 240 ÷ 3 = <b>80</b>.</li><li>Periksa kondisi: apakah 80 ≥ 75? Ya, kondisi terpenuhi.</li><li>Maka cabang <code>THEN</code> dijalankan dan output-nya <b>“LULUS”</b>.</li></ol><p>Nilai 80 adalah isi variabel <code>rata</code>, bukan output program, sehingga pilihan “80” keliru.</p>"},
+{t:"Pseudocode",type:"num",q:"<p>Perhatikan pseudocode berikut. Berapakah nilai yang dicetak?</p><pre><code>jumlah <- 0\nFOR i <- 1 TO 10 DO\n    IF i MOD 2 = 0 THEN\n        jumlah <- jumlah + i\n    ENDIF\nENDFOR\nOUTPUT jumlah</code></pre>",a:[30],
+ex:"<h4>Cara mengerjakan</h4><ol><li><code>i MOD 2 = 0</code> berarti i genap, jadi hanya bilangan genap yang dijumlahkan.</li><li>Bilangan genap dari 1 sampai 10: 2, 4, 6, 8, 10.</li></ol><div class='tw'><table><tr><th>i</th><th>Genap?</th><th>jumlah</th></tr><tr><td>1</td><td>tidak</td><td>0</td></tr><tr><td>2</td><td>ya</td><td>2</td></tr><tr><td>4</td><td>ya</td><td>6</td></tr><tr><td>6</td><td>ya</td><td>12</td></tr><tr><td>8</td><td>ya</td><td>20</td></tr><tr><td>10</td><td>ya</td><td>30</td></tr></table></div><p>(Baris untuk i ganjil dilewati karena jumlah tidak berubah.) Hasil = 2 + 4 + 6 + 8 + 10 = <b>30</b>.</p>"},
+{t:"Pseudocode",type:"num",q:"<p>Data nilai disimpan dalam array <code>nilai = [70, 85, 60, 90, 75]</code> dengan KKM = 75. Pseudocode berikut menghitung banyaknya siswa yang mencapai KKM. Berapakah nilai <code>banyak</code> di akhir?</p><pre><code>banyak <- 0\nFOR i <- 1 TO 5 DO\n    IF nilai[i] >= KKM THEN\n        banyak <- banyak + 1\n    ENDIF\nENDFOR\nOUTPUT banyak</code></pre>",a:[3],
+ex:"<h4>Cara mengerjakan</h4><ol><li>Penghitung <code>banyak</code> bertambah 1 setiap kali nilai ≥ 75.</li></ol><div class='tw'><table><tr><th>nilai[i]</th><th>≥ 75?</th><th>banyak</th></tr><tr><td>70</td><td>tidak</td><td>0</td></tr><tr><td>85</td><td>ya</td><td>1</td></tr><tr><td>60</td><td>tidak</td><td>1</td></tr><tr><td>90</td><td>ya</td><td>2</td></tr><tr><td>75</td><td>ya (sama dengan KKM)</td><td>3</td></tr></table></div><p>Hasil: <b>3 siswa</b>. Perhatikan bahwa nilai 75 tetap dihitung karena operatornya ≥, bukan &gt;.</p>"},
+{t:"Von Neumann",type:"mc",q:"<p>Pada arsitektur Von Neumann, bagian yang menjalankan instruksi serta mengendalikan operasi aritmetika dan logika adalah...</p>",o:["Memori utama","Perangkat input","CPU (Central Processing Unit)","Perangkat output","Penyimpanan sekunder"],a:2,
+ex:"<h4>Cara mengerjakan</h4><ol><li>Model Von Neumann terdiri dari CPU, memori, perangkat input dan output, serta bus.</li><li>CPU berisi unit kendali (mengatur jalannya instruksi), ALU (menghitung dan membandingkan), dan register.</li><li>Memori hanya menyimpan program dan data, sedangkan perangkat I/O hanya menghubungkan komputer dengan pengguna.</li></ol>"},
+{t:"Input-Proses-Output",type:"num",q:"<p>Sebuah program menghitung luas lingkaran dengan π = 22/7. Input: jari-jari. Proses: luas = π × r × r. Berapa cm² luas yang menjadi output jika r = 14 cm?</p>",a:[616],unit:"cm²",
+ex:"<h4>Cara mengerjakan</h4><ol><li><b>Input:</b> r = 14 diketik lewat papan ketik.</li><li><b>Proses:</b> CPU menghitung luas = 22/7 × 14 × 14.</li><li>22/7 × 14 = 22 × 2 = 44, lalu 44 × 14 = 616.</li><li><b>Output:</b> monitor menampilkan <b>616 cm²</b>.</li></ol>"},
+{t:"Sistem operasi",type:"mc",q:"<p>Peran utama sistem operasi pada komputer adalah...</p>",o:["Mengubah bahasa pemrograman menjadi pseudocode","Mengelola sumber daya perangkat keras dan menyediakan antarmuka bagi pengguna serta aplikasi","Menyimpan seluruh data secara permanen","Mempercepat koneksi internet","Menggantikan fungsi CPU"],a:1,
+ex:"<h4>Cara mengerjakan</h4><ol><li>Sistem operasi adalah perangkat lunak sistem yang menjadi perantara antara pengguna/aplikasi dan perangkat keras.</li><li>Ia mengatur penggunaan CPU, memori, penyimpanan, dan perangkat I/O.</li><li>Penyimpanan permanen adalah tugas storage, dan CPU tidak dapat digantikan oleh perangkat lunak.</li></ol>"},
+{t:"Sistem operasi",type:"multi",q:"<p>Kamu membuka aplikasi pengolah kata, mengetik, lalu menyimpan dokumen. Pilih semua peran sistem operasi yang terlibat.</p>",o:["Manajemen proses dan memori (menjalankan aplikasi di RAM)","Manajemen perangkat input-output (menerima ketikan, menampilkan di layar)","Manajemen berkas (mengatur nama dan lokasi simpan)","Menulis isi dokumen untuk pengguna","Mengubah pseudocode menjadi program"],a:[0,1,2],
+ex:"<h4>Cara mengerjakan</h4><ol><li><b>Membuka aplikasi:</b> OS menjalankannya sebagai proses dan menyediakan ruang di RAM.</li><li><b>Mengetik:</b> OS menerima masukan papan ketik dan menampilkannya di layar (manajemen perangkat I/O).</li><li><b>Menyimpan:</b> OS mengatur nama, folder, dan penyimpanan berkas di penyimpanan sekunder.</li><li>Isi dokumen ditulis pengguna, dan penerjemahan pseudocode bukan tugas OS.</li></ol>"}
+];
+var app=document.getElementById("app"),pos=document.getElementById("pos"),prog=document.getElementById("prog");
+var i=0,res=[],sel=[];
+var L="ABCDE";
+function setTop(n){pos.textContent=n;}
+function start(){i=0;res=[];render();}
+function render(){
+  var q=Q[i];sel=[];
+  setTop("Soal "+(i+1)+" dari "+Q.length);
+  prog.style.width=(i/Q.length*100)+"%";
+  var h='<span class="tag">'+q.t+'</span><div class="card">'+q.q;
+  if(q.type==="mc"||q.type==="multi"){
+    if(q.type==="multi")h+='<p class="hint">Boleh memilih lebih dari satu jawaban.</p>';
+    q.o.forEach(function(o,n){h+='<button class="opt" data-n="'+n+'"><b>'+L[n]+'.</b><span>'+o+'</span></button>';});
+    if(q.type==="multi")h+='<button class="btn" id="chk">Periksa jawaban</button>';
+  }else{
+    h+='<label for="ans" class="hint">Ketik jawabanmu (angka saja)'+(q.unit?', satuan: '+q.unit:'')+'</label><br><input type="text" id="ans" inputmode="decimal" autocomplete="off"> <button class="btn" id="chk">Periksa jawaban</button>';
+  }
+  h+='<div id="fb"></div></div>';
+  app.innerHTML=h;
+  app.querySelectorAll(".opt").forEach(function(b){b.addEventListener("click",function(){pick(+b.dataset.n);});});
+  var c=document.getElementById("chk");if(c)c.addEventListener("click",check);
+  var a=document.getElementById("ans");if(a){a.addEventListener("keydown",function(e){if(e.key==="Enter")check();});a.focus();}
+  window.scrollTo(0,0);
+}
+function pick(n){
+  var q=Q[i];
+  if(q.type==="mc"){check(n);return;}
+  var k=sel.indexOf(n);if(k>-1)sel.splice(k,1);else sel.push(n);
+  app.querySelectorAll(".opt").forEach(function(b){b.classList.toggle("sel",sel.indexOf(+b.dataset.n)>-1);});
+}
+function check(n){
+  var q=Q[i],ok=false,given;
+  if(q.type==="mc"){given=n;ok=n===q.a;}
+  else if(q.type==="multi"){
+    if(!sel.length){return;}
+    given=sel.slice().sort();ok=given.join()===q.a.join();
+  }else{
+    var v=document.getElementById("ans").value.trim();if(!v)return;
+    var num=parseFloat(v.replace(/[^0-9.,-]/g,"").replace(",","."));
+    ok=num===q.a[0];given=v;
+  }
+  res[i]=ok;
+  app.querySelectorAll(".opt").forEach(function(b){
+    var k=+b.dataset.n,right=q.type==="mc"?k===q.a:q.a.indexOf(k)>-1;
+    var chosen=q.type==="mc"?k===given:sel.indexOf(k)>-1;
+    b.disabled=true;b.classList.remove("sel");
+    if(right)b.classList.add("right");else if(chosen)b.classList.add("wrong");
+  });
+  var c=document.getElementById("chk");if(c)c.remove();
+  var a=document.getElementById("ans");if(a)a.disabled=true;
+  var ans;
+  if(q.type==="num")ans=q.a[0]+(q.unit?" "+q.unit:"");
+  else if(q.type==="mc")ans=L[q.a]+". "+q.o[q.a];
+  else ans=q.a.map(function(k){return q.o[k];}).join("; ");
+  var f='<div class="fb '+(ok?'ok':'no')+'"><h3>'+(ok?'Benar!':'Belum tepat')+'</h3><p>'+(ok?'Jawabanmu sudah sesuai.':'Jawaban yang benar: <b>'+ans+'</b>')+'</p></div><div class="ex">'+q.ex+'</div>';
+  f+='<button class="btn" id="nx">'+(i<Q.length-1?'Soal berikutnya':'Lihat hasil')+'</button>';
+  document.getElementById("fb").innerHTML=f;
+  document.getElementById("nx").addEventListener("click",function(){i++;if(i<Q.length)render();else done();});
+  document.getElementById("nx").focus();
+}
+function done(){
+  var s=res.filter(Boolean).length,pct=Math.round(s/Q.length*100);
+  prog.style.width="100%";setTop("Selesai");
+  var h='<h1>Hasil latihan</h1><div class="card"><div class="score">'+pct+'</div><p>Benar '+s+' dari '+Q.length+' soal. Ketuk nomor soal untuk membuka kembali pembahasannya.</p><div class="sum">';
+  res.forEach(function(r,n){h+='<button class="'+(r?'g':'r')+'" data-n="'+n+'" aria-label="Soal '+(n+1)+(r?' benar':' salah')+'">'+(n+1)+'</button>';});
+  h+='</div><button class="btn" id="again">Ulangi latihan</button></div><div id="rv"></div>';
+  app.innerHTML=h;
+  document.getElementById("again").addEventListener("click",start);
+  app.querySelectorAll(".sum button").forEach(function(b){b.addEventListener("click",function(){
+    var q=Q[+b.dataset.n];
+    document.getElementById("rv").innerHTML='<div class="card" style="margin-top:16px"><span class="tag">Soal '+(+b.dataset.n+1)+' · '+q.t+'</span>'+q.q+'<div class="ex">'+q.ex+'</div></div>';
+    document.getElementById("rv").scrollIntoView({behavior:"smooth"});
+  });});
+  window.scrollTo(0,0);
+}
+render();
+})();
+</script>
+</body>
+</html>
